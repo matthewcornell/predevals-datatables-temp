@@ -49,17 +49,6 @@
 <script src="https://cdn.datatables.net/columncontrol/1.2.0/js/columnControl.bootstrap5.min.js"></script>
 
 <script>
-    const score_col_name_to_text_map = new Map([
-        ['model_id', 'Model'],
-        ['wis_scaled_relative_skill', 'Rel. WIS'],
-        ['wis', 'WIS'],
-        ['ae_median_scaled_relative_skill', 'Rel. MAE'],
-        ['ae_median', 'MAE'],
-        ['interval_coverage_50', '50% Cov.'],
-        ['interval_coverage_95', '95% Cov.'],
-        ['n', 'N']
-    ]);
-
     const scores_table = [
         {
             'model_id': 'CADPH-FluCAT_Ensemble',
@@ -497,6 +486,15 @@
                 {data: 'n'}
             ],
             columnControl: ['order', ['search', 'spacer', 'orderAsc', 'orderDesc', 'orderClear']],
+            columnDefs: [
+                {
+                    targets: [0],
+                    columnControl: [
+                        'order',
+                        ['searchList', 'spacer', 'orderAsc', 'orderDesc', 'orderClear']
+                    ]
+                }
+            ],
             order: [[0, 'asc']],
             ordering: {
                 indicators: false
